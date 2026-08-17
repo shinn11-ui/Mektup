@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #f3d4cd;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kalpler */
+.heart {
+    position: absolute;
+    color: #df7777;
+    font-size: 30px;
+    animation: float 3s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.h1 { left: 15%; top: 25%; }
+.h2 { right: 15%; top: 30%; animation-delay: .7s; }
+.h3 { left: 20%; bottom: 25%; animation-delay: 1.2s; }
+.h4 { right: 20%; bottom: 20%; animation-delay: 1.8s; }
+
+@keyframes float {
+    0%,100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+/* Ana alan */
+.scene {
+    width: 330px;
+    height: 430px;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* Mektup */
+.envelope {
+    position: absolute;
+    width: 300px;
+    height: 190px;
+    left: 15px;
+    top: 120px;
+    cursor: pointer;
+    transition: transform .8s ease;
+}
+
+/* Mektubun gövdesi */
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #f8aaa8;
+    border-radius: 8px;
+    box-shadow: 0 12px 25px rgba(130,70,70,.2);
+    overflow: hidden;
+}
+
+/* Üçgen kenarlar */
+.envelope-body::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 105px solid #ee9295;
+}
+
+/* Üst kapak */
+.flap {
+    position: absolute;
+    z-index: 1;
+    width: 0;
+    height: 0;
+    left: 0;
+    top: 0;
+
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 115px solid #ffc2bd;
+
+    transform-origin: top center;
+    transition: transform .8s ease;
+}
+
+/* Kalpli mühür */
+.seal {
+    position: absolute;
+    z-index: 10;
+    left: 50%;
+    top: 92px;
+    transform: translateX(-50%);
+    width: 58px;
+    height: 58px;
+    background: #e8757d;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    transition: .5s;
+}
+
+/* Mektubun içindeki kart */
+.letter {
+    position: absolute;
+    z-index: 2;
+    width: 270px;
+    height: 330px;
+    left: 15px;
+    top: -90px;
+    background: #fff1df;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+
+    transform: translateY(100px);
+    opacity: 0;
+
+    transition:
+        transform 1s ease .3s,
+        opacity .5s ease .3s;
+    
+    box-shadow: 0 8px 20px rgba(120,70,60,.15);
+}
+
+.letter h1 {
+    margin: 0 0 10px;
+    color: #a96550;
+    font-size: 30px;
+}
+
+.letter img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* Açılmış durum */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+}
+
+.envelope.open .letter {
+    transform: translateY(-100px);
+    opacity: 1;
+}
+
+.envelope.open {
+    transform: translateY(80px);
+}
+
+/* Yazı */
+.hint {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    bottom: 10px;
+    color: #a96550;
+    font-size: 17px;
+    transition: .4s;
+}
+
+.envelope.open + .hint {
+    opacity: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Uçuşan kalpler -->
+<div class="heart h1">♥</div>
+<div class="heart h2">♡</div>
+<div class="heart h3">♥</div>
+<div class="heart h4">♡</div>
+
+<div class="scene">
+
+    <div class="envelope" id="envelope">
+
+        <!-- İçindeki mektup -->
+        <div class="letter">
+            <h1>im sorry ♡</h1>
+
+            <!-- SENİN GIF'İN -->
+            <img src="flower.gif" alt="çiçek">
+        </div>
+
+        <!-- Mektup gövdesi -->
+        <div class="envelope-body"></div>
+
+        <!-- Açılan kapak -->
+        <div class="flap"></div>
+
+        <!-- Kalp -->
+        <div class="seal">♥</div>
+
+    </div>
+
+    <div class="hint">
+        mektuba dokun ♡
+    </div>
+
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+
+envelope.addEventListener("click", () => {
+    envelope.classList.toggle("open");
+});
+</script>
+
+</body>
+</html>
